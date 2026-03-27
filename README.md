@@ -117,6 +117,46 @@ Each request creates a temporary OpenCode session, so prompts and responses appe
 - Tool/function calling is not forwarded; all built-in OpenCode tools are disabled for proxy sessions.
 - The proxy only handles `POST /v1/chat/completions` and `POST /v1/responses`. Other OpenAI endpoints are not implemented.
 
+
+## Quickstart
+
+### 1. Install (if using npm plugin)
+
+```bash
+npm install
+```
+
+### 2. Start OpenCode
+
+```bash
+opencode
+```
+
+The proxy server starts automatically in the background.
+
+Default address:
+http://127.0.0.1:4010
+
+---
+
+## Environment Variables
+
+The following environment variables can be used to configure the proxy:
+
+| Variable                       | Default   | Description                              |
+| ------------------------------ | --------- | ---------------------------------------- |
+| OPENCODE_LLM_PROXY_HOST        | 127.0.0.1 | Host address to bind the server          |
+| OPENCODE_LLM_PROXY_PORT        | 4010      | Port the server listens on               |
+| OPENCODE_LLM_PROXY_TOKEN       | (none)    | Optional bearer token for authentication |
+| OPENCODE_LLM_PROXY_CORS_ORIGIN | *         | Allowed CORS origin                      |
+
+Example:
+
+```bash
+export OPENCODE_LLM_PROXY_HOST=127.0.0.1
+export OPENCODE_LLM_PROXY_PORT=4010
+```
+
 ## License
 
 MIT
